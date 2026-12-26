@@ -1,0 +1,244 @@
+name = "Kalm-Place"
+description = "Tema pastel e calmo, com ondas, carrossel e música relaxante."
+version = "1.2.0"
+license = "CC-BY-4.0"
+author = "LuisR36s"
+min_launcher = "0.7.1"
+default_view = "lista"
+music = "music/brisa.ogg"
+font = "fonts/ComicRelief-Bold.ttf"
+font_semibold = "fonts/ComicRelief-Bold.ttf"
+font_bold = "fonts/ComicRelief-Bold.ttf"
+font_hinting = "light"
+font_scale = 1.2
+font_min = 14
+header_height = 0.1
+footer_height = 0.11
+row_height = 0.092
+selected_height = 0.108
+game_row_height = 0.092
+game_selected_height = 0.108
+
+background = "#F8E1D4"
+surface = "#E6C8B8"
+surface_elevated = "#FCEDE4"
+border = "#D7B5A3"
+badge = "#EBCBBB"
+text = "#4A352D"
+text_secondary = "#5E463C"
+muted = "#80675C"
+dim = "#B49A8E"
+accent = "#8B6B5E"
+accent_text = "#FFF9F5"
+accent_text_secondary = "#F8E1D4"
+success = "#6E8B6B"
+warning = "#B7813F"
+danger = "#B5574F"
+scrim = "#4A352D80"
+background_image = "images/bg-classic.png"
+corners = 1.0
+shadow = "soft"
+shadow_color = "#8B6B5E40"
+focus = "lift"
+motion = "spring"
+
+[frames.selected]
+image = "frames/pill.png"
+slice = 18
+
+[frames.panel]
+image = "frames/panel.png"
+slice = 36
+
+[frames.badge]
+image = "frames/badge.png"
+slice = 9
+
+[frames.button]
+image = "frames/button.png"
+slice = 18
+
+[frames.button_selected]
+image = "frames/leaf.png"
+slice = 23
+
+[frames.tile]
+image = "frames/tile.png"
+slice = 30
+
+[frames.tile_selected]
+image = "frames/tile-sel.png"
+slice = 30
+
+[[view.lista.systems.el]]
+id = "bg"
+kind = "image"
+src = "images/bg-${aspect}.png"
+fit = "cover"
+z = -10
+
+[[view.lista.systems.el]]
+id = "carousel"
+kind = "carousel"
+of = "systems"
+visible = 3
+spacing = 0.34
+loop = true
+rect = { x = 0, y = 0.2, w = 1, h = 0.48 }
+item = { image = ["systems/${item}.png", "nomes/${item.name}.png", "images/generico.png"], text = "${item.name}", w = 0.22, h = 0.24, color = "#4A352D" }
+opacity = 0.55
+selected = { scale = 1.35, opacity = 1, frame = { image = "frames/card.png", slice = 46, box = 1.25, under = true } }
+
+[[view.lista.systems.el]]
+id = "name"
+kind = "text"
+text = "${system.name}"
+rect = { x = 0.1, y = 0.71, w = 0.8, h = 0.08 }
+align = "center"
+size = 0.072
+font = "bold"
+color = "#4A352D"
+fit_text = "shrink"
+
+[[view.lista.systems.el]]
+id = "count"
+kind = "text"
+text = "${system.games}"
+rect = { x = 0.1, y = 0.79, w = 0.8, h = 0.05 }
+align = "center"
+size = 0.044
+font = "regular"
+color = "#80675C"
+fit_text = "shrink"
+
+[[view.lista.systems.el]]
+id = "status"
+kind = "status"
+rect = { x = 0.62, y = 0.02, w = 0.36, h = 0.07 }
+color = "#4A352D"
+
+[[view.lista.systems.el]]
+id = "hints"
+kind = "hints"
+rect = { x = 0.4, y = 0.91, w = 0.58, h = 0.06 }
+align = "right"
+color = "#4A352D"
+
+[aspect.square]
+background_image = "images/bg-square.png"
+
+[aspect.wide]
+background_image = "images/bg-wide.png"
+
+[view.vitrine.games]
+panel = false
+decor = [ { image = "images/blob-capa.png", x = 0.549, y = 0.074, scale = 1.1, layer = "back" } ]
+
+
+[[view.lista.games.el]]
+id = "bg"
+kind = "image"
+rect = { x = 0, y = 0, w = 1, h = 1 }
+z = -10
+src = "images/bg-jogos-${aspect}.png"
+fit = "cover"
+
+[[view.lista.games.el]]
+id = "mancha"
+kind = "image"
+rect = { x = 0.605, y = 0.064, w = 0.4, h = 0.692 }
+z = 1
+src = "images/blob-capa.png"
+fit = "stretch"
+
+[[view.lista.games.el]]
+id = "system-name"
+kind = "text"
+rect = { x = 0.04, y = 0.025, w = 0.42, h = 0.08 }
+z = 10
+text = "${system.name}"
+font = "bold"
+size = 0.055
+color = "#4A352D"
+align = "left"
+fit_text = "shrink"
+
+[[view.lista.games.el]]
+id = "counter"
+kind = "text"
+rect = { x = 0.44, y = 0.035, w = 0.15, h = 0.06 }
+z = 10
+text = "${list.index} / ${list.total}"
+font = "bold"
+size = 0.038
+color = "#4A352D"
+align = "right"
+fit_text = "shrink"
+
+[[view.lista.games.el]]
+id = "list"
+kind = "list"
+rect = { x = 0.03, y = 0.125, w = 0.56, h = 0.72 }
+z = 5
+row = 0.092
+size = 0.045
+color = "#4A352D"
+align = "left"
+loop = true
+selected = { height = 0.108, fill = "#00000000", color = "#FFF9F5", frame = { image = "frames/pill.png", slice = 18 } }
+
+[[view.lista.games.el]]
+id = "cover"
+kind = "image"
+rect = { x = 0.645, y = 0.13, w = 0.32, h = 0.55 }
+z = 10
+src = "game.cover"
+fit = "contain"
+radius = 0.025
+
+[[view.lista.games.el]]
+id = "last"
+kind = "text"
+rect = { x = 0.63, y = 0.765, w = 0.35, h = 0.045 }
+z = 10
+text = "${game.last_played.never}"
+font = "bold"
+size = 0.032
+color = "#4A352D"
+align = "center"
+fit_text = "shrink"
+
+[[view.lista.games.el]]
+id = "meta"
+kind = "text"
+rect = { x = 0.63, y = 0.81, w = 0.35, h = 0.045 }
+z = 10
+text = "${game.year}  ${game.players}"
+font = "bold"
+size = 0.03
+color = "#5E463C"
+align = "center"
+fit_text = "shrink"
+
+[[view.lista.games.el]]
+id = "faixa"
+kind = "image"
+rect = { x = 0, y = 0.8625, w = 1, h = 0.1375 }
+z = 19
+src = "images/faixa.png"
+fit = "stretch"
+
+[[view.lista.games.el]]
+id = "hints"
+kind = "hints"
+rect = { x = 0.025, y = 0.91, w = 0.95, h = 0.07 }
+z = 20
+align = "left"
+size = 0.036
+color = "#FFF9F5"
+badge = "#FFF9F5"
+letter_color = "#4A352D"
+
+[start]
+style = "tiles"
+radius = 0.09

@@ -1,2 +1,9 @@
-# Kalm-Place-Theme-ArcherOS
-Tema clean para o ArcherOS
+# Kalm-Place
+
+Tema pastel para o ArcherOS.
+
+Instalação manual: copie esta pasta para `/storage/.config/archr-launcher/themes/`.
+
+Veja [CREDITS.md](CREDITS.md).
+
+Autor: LuisR36s
