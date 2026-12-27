@@ -1,6 +1,6 @@
 name = "Kalm-Place"
 description = "Tema pastel e calmo, com manchas orgânicas, carrossel e música relaxante."
-version = "1.5.1"
+version = "1.5.2"
 text_outline = { color = "#4A2F26", width = 2, ink = "#FFF9F5" }
 license = "CC-BY-4.0"
 author = "LuisR36s"
