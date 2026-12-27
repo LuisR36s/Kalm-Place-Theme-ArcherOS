@@ -1,6 +1,7 @@
 name = "Kalm-Place"
 description = "Tema pastel e calmo, com manchas orgânicas, carrossel e música relaxante."
-version = "1.3.2"
+version = "1.5.1"
+text_outline = { color = "#4A2F26", width = 2, ink = "#FFF9F5" }
 license = "CC-BY-4.0"
 author = "LuisR36s"
 min_launcher = "0.7.1"
@@ -35,7 +36,7 @@ success = "#6E8B6B"
 warning = "#4A2F26"
 danger = "#B5574F"
 scrim = "#4A352D80"
-background_image = "images/bg-classic.png"
+background_image = "images/bg-jogos-classic.png"
 corners = 1.0
 shadow = "soft"
 shadow_color = "#8B6B5E40"
@@ -125,120 +126,26 @@ align = "right"
 color = "#4A352D"
 
 [aspect.square]
-background_image = "images/bg-square.png"
+background_image = "images/bg-jogos-square.png"
 
 [aspect.wide]
-background_image = "images/bg-wide.png"
+background_image = "images/bg-jogos-wide.png"
 
 [view.vitrine.games]
 panel = false
 decor = [ { image = "images/blob-capa.png", x = 0.549, y = 0.074, scale = 1.1, layer = "back" } ]
 
 
-[[view.lista.games.el]]
-id = "bg"
-kind = "image"
-rect = { x = 0, y = 0, w = 1, h = 1 }
-z = -10
-src = "images/bg-jogos-${aspect}.png"
-fit = "cover"
-
-[[view.lista.games.el]]
-id = "mancha"
-kind = "image"
-rect = { x = 0.605, y = 0.064, w = 0.4, h = 0.692 }
-z = 1
-src = "images/blob-capa.png"
-fit = "stretch"
-
-[[view.lista.games.el]]
-id = "system-name"
-kind = "text"
-rect = { x = 0.04, y = 0.025, w = 0.42, h = 0.08 }
-z = 10
-text = "${system.name}"
-font = "bold"
-size = 0.055
-color = "#4A352D"
-align = "left"
-fit_text = "shrink"
-
-[[view.lista.games.el]]
-id = "counter"
-kind = "text"
-rect = { x = 0.44, y = 0.035, w = 0.15, h = 0.06 }
-z = 10
-text = "${list.index} / ${list.total}"
-font = "bold"
-size = 0.038
-color = "#4A352D"
-align = "right"
-fit_text = "shrink"
-
-[[view.lista.games.el]]
-id = "list"
-kind = "list"
-rect = { x = 0.03, y = 0.125, w = 0.56, h = 0.72 }
-z = 5
-row = 0.092
-size = 0.045
-color = "#4A352D"
-align = "left"
-loop = true
-selected = { height = 0.108, fill = "#00000000", color = "#FFF9F5", frame = { image = "frames/pill.png", slice = 18 } }
-
-[[view.lista.games.el]]
-id = "cover"
-kind = "image"
-rect = { x = 0.645, y = 0.13, w = 0.32, h = 0.55 }
-z = 10
-src = "game.cover"
-fit = "contain"
-radius = 0.025
-
-[[view.lista.games.el]]
-id = "last"
-kind = "text"
-rect = { x = 0.63, y = 0.765, w = 0.35, h = 0.045 }
-z = 10
-text = "${game.last_played.never}"
-font = "bold"
-size = 0.032
-color = "#4A352D"
-align = "center"
-fit_text = "shrink"
-
-[[view.lista.games.el]]
-id = "meta"
-kind = "text"
-rect = { x = 0.63, y = 0.81, w = 0.35, h = 0.045 }
-z = 10
-text = "${game.year}  ${game.players}"
-font = "bold"
-size = 0.03
-color = "#5E463C"
-align = "center"
-fit_text = "shrink"
-
-[[view.lista.games.el]]
-id = "faixa"
-kind = "image"
-rect = { x = 0, y = 0.8625, w = 1, h = 0.1375 }
-z = 19
-src = "images/faixa.png"
-fit = "stretch"
-
-[[view.lista.games.el]]
-id = "hints"
-kind = "hints"
-rect = { x = 0.025, y = 0.91, w = 0.95, h = 0.07 }
-z = 20
-align = "left"
-size = 0.036
-color = "#FFF9F5"
-badge = "#FFF9F5"
-letter_color = "#4A352D"
-
 [start]
 style = "tiles"
 radius = 0.09
+
+[frames.footer]
+image = "images/faixa-escura.png"
+slice = 0
+
+[view.lista.games]
+panel = false
+list = { x = 0.03, w = 0.56 }
+art = { x = 0.645, y = 0.13, w = 0.32, h = 0.55 }
+decor = [ { image = "images/blob-capa.png", x = 0.605, y = 0.064, scale = 1, layer = "back" } ]
