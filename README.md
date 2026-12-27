@@ -1,6 +1,6 @@
 # Kalm-Place
 
-Tema pastel para o ArcherOS.
+Tema pastel/clean para o ArcherOS, Focado em conforto e simplicidade, navegação fluida e agradável.
 
 Instalação manual: copie esta pasta para `/storage/.config/archr-launcher/themes/`.
 
